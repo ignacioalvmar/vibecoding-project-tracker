@@ -11,11 +11,11 @@ import { useState, useEffect } from 'react';
  *   - M4  data-model    : render the four columns and the task cards below.
  *   - M5  crud-modal    : add the "+" button modal and the edit-on-click modal.
  *   - M6  tag-style     : feature vs. bug color coding (uses DESIGN.md §2 colors).
- *   - M7  task-owner    : assignee badge + "Hand off to..." dropdown.
+ *   - M7  task-owner    : assignee badge (you or an AI teammate) + "Hand off to..." dropdown.
  *   - M8  due-tint      : color cards by due date (uses DESIGN.md §2 due-state colors).
  *   - M9  context       : a curated Context briefing field on the modal.
  *   - M10 copy-prompt   : a "Copy as Prompt Context" button that serializes the task + context.
- *   - M11 anchors       : the Anchor Board above the Kanban.
+ *   - M11 project-deliverables : the Anchor Board above the Kanban.
  *   - M12 secret-sauce  : the one open-ended thing that makes your tracker yours.
  *
  * Search the file for `TODO M<n>` to find the right hook for each milestone.
@@ -42,9 +42,9 @@ export const STAGES = [
   { id: 'done',        label: 'Done' },
 ];
 
-// Replace these placeholders with the three names from PRD §8 before M4.
+// Replace these placeholders with your name and your AI teammates from PRD §8 before M4.
 // They become the only valid values for `Task.assignee`.
-export const TEAM = ['Teammate A', 'Teammate B', 'Teammate C'];
+export const TEAM = ['Your name', 'AI teammate 1', 'AI teammate 2'];
 
 /**
  * A tiny localStorage hook — survives reloads, no library needed.
@@ -80,7 +80,7 @@ export default function App() {
   // TODO M5 crud-modal:
   //   const [editing, setEditing] = useState(null);
   //
-  // TODO M11 anchors:
+  // TODO M11 project-deliverables:
   //   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', [...]);
 
   return (
@@ -91,13 +91,13 @@ export default function App() {
             Vibecoding Project Tracker
           </h1>
           <p className="text-sm text-slate-500">
-            {/* Replace this line with your team name from PRD §11. */}
-            Team starter
+            {/* Replace this line with your tracker name from PRD §11. */}
+            Starter
           </p>
         </div>
       </header>
 
-      {/* TODO M11 anchors: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
+      {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
 
       {/*
         TODO M4 data-model:

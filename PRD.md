@@ -6,19 +6,19 @@
 
 ## 1. Problem
 
-Vibecoding teams have two recurring pains with large projects:
+Vibecoders have two recurring pains with large projects, even when they work alone:
 
-1. **They lose track of tasks.** Three teammates, a hundred small things, no shared view. Nothing tells them what state each task is actually in.
+1. **They lose track of tasks.** One designer, several AI tools, a hundred small things, no single view. Nothing tells them what state each task is actually in, or who (human or AI) is working on it.
 2. **They lose track of prompts.** The AI gave them working code two days ago but no one remembers the prompt that produced it. When they need to iterate, they start from scratch.
 
 A spreadsheet doesn't solve this. A real project tool (Linear, Jira, Notion) is overkill, doesn't know about prompts, and takes hours to set up.
 
 ## 2. Target users
 
-- **Primary:** the team members, for the remaining weeks of the summer semester.
+- **Primary:** you, for the remaining weeks of the semester.
 - **Secondary:** future cohorts of vibecoders taking the same class.
 
-We are designing the tool we ourselves will use. The pitch demo is also our first real user test.
+You are designing the tool you yourself will use. The pitch demo is also its first real user test.
 
 ## 3. Product overview
 
@@ -27,7 +27,7 @@ A single-page web app with two persistent surfaces:
 - A **Kanban board** where vibecoding tasks move through four states.
 - An **Anchor Board** above it that pins the four final-project deliverables (Presentation, Demo, Report, Documentation).
 
-Each task carries the prompt context that produced it, so any teammate can click a button and copy the task + prompt history back into an AI chat to continue work.
+Each task carries the prompt context that produced it, so you (or whichever AI teammate picks it up next) can click a button and copy the task + prompt history back into an AI chat to continue work.
 
 ## 4. Primary user flow
 
@@ -35,12 +35,12 @@ Each task carries the prompt context that produced it, so any teammate can click
 2. Click "+" to add a task. Fill in title, type, assignee, due date, prompt context.
 3. Move the task across columns as you work.
 4. When stuck, click "Copy as Prompt Context" on a task and paste it into Claude/ChatGPT/Cursor to continue.
-5. Hand off a task to a teammate with one dropdown.
+5. Hand off a task to an AI teammate (or take it back) with one dropdown.
 6. Drop final deliverable links into the Anchor Board as you produce them.
 
 ## 5. Data model
 
-Locked. Do not change without team agreement.
+Locked. Do not change it; the later milestones build on it.
 
 ```js
 // A single vibecoding task.
@@ -50,12 +50,12 @@ Task = {
   description: string,
   type: 'feature' | 'bug',       // visual color coding
   status: 'todo' | 'in-progress' | 'review' | 'done',
-  assignee: string,              // one of the three teammate names from §8
+  assignee: string,              // you or one of your AI teammates from §8
   dueDate: string | null,        // ISO date 'YYYY-MM-DD'
   createdDate: string,           // ISO date 'YYYY-MM-DD'
 
   // Added in later milestones:
-  context: string,               // M9 context — curated briefing for the next AI / teammate
+  context: string,               // M9 context — curated briefing for the next AI teammate (or future you)
   contextTool: string | null,    // M9 context — 'Claude' | 'ChatGPT' | 'Cursor' | 'Lovable' | 'Replit' | 'Other'
   contextUpdatedAt: string|null, // M9 context — ISO timestamp set automatically on save
 }
@@ -64,7 +64,7 @@ Task = {
 Anchor = {
   id: 'presentation' | 'demo' | 'report' | 'documentation',
   label: string,                 // human-readable
-  url: string | null,            // the link the team pastes in
+  url: string | null,            // the link you paste in
 }
 ```
 
@@ -89,40 +89,40 @@ Four columns, in this order, with these exact labels in the UI:
 3. **Review**
 4. **Done**
 
-## 8. Team
+## 8. Team (you + your AI teammates)
 
-Fill these in before tagging `prd-done`:
+You build this tracker on your own, but you don't vibecode alone: the AI tools you work with are your teammates. List yourself and the AI teammates you actually plan to hand tasks to (two or three is plenty). Fill these in before tagging `prd-done`:
 
-| Slot | Name | GitHub handle |
+| Slot | Name | Role |
 |---|---|---|
-| Teammate A | `<TODO>` | `<TODO>` |
-| Teammate B | `<TODO>` | `<TODO>` |
-| Teammate C | `<TODO>` | `<TODO>` |
+| You | `<TODO your name>` | GitHub handle: `<TODO>` |
+| AI teammate 1 | `<TODO e.g. Claude>` | `<TODO what you hand it, e.g. "scaffolding and refactors">` |
+| AI teammate 2 | `<TODO e.g. Cursor>` | `<TODO>` |
+| AI teammate 3 (optional) | `<TODO>` | `<TODO>` |
 
-These three names become the **only** allowed values for `Task.assignee`. No auth — just a dropdown.
+These names become the **only** allowed values for `Task.assignee`. No auth, just a dropdown. Copy the same names into the `TEAM` constant in `src/App.jsx`.
 
-## 9. Milestone ownership
+`assignee` and `contextTool` are different things: `assignee` says who owns the task right now, `contextTool` says where its context was last used. An AI teammate's name may match a `contextTool` value, but it doesn't have to.
 
-Fill in the owner column. Recommended default in **bold**; change if your team has different strengths.
+## 9. Build order
 
-| # | Tag | Title | Suggested owner | Final owner |
-|---|---|---|---|---|
-| 3 | `design-done` | Design system + voice (DESIGN.md) | **B** | `<TODO>` |
-| 4 | `data-model` | Task model + board view | **A** | `<TODO>` |
-| 5 | `crud-modal` | Add / edit / delete modal | **A** | `<TODO>` |
-| 6 | `tag-style` | Feature / bug colors | **B** | `<TODO>` |
-| 7 | `task-owner` | Owner indicator + handoff | **A** | `<TODO>` |
-| 8 | `due-tint` | Due-date color tinting | **B** | `<TODO>` |
-| 9 | `context` | Context field on the task modal | **C** | `<TODO>` |
-| 10 | `copy-prompt` | "Copy as Prompt Context" button | **C** | `<TODO>` |
-| 11 | `anchors` | Deliverable Anchor Board | **B** | `<TODO>` |
-| 12 | `secret-sauce` | The one thing that makes it yours | **C / All** | `<TODO>` |
-| 13 | `pitch-ready` | Demo + pitch rehearsal | **All** | `<TODO>` |
+You own every milestone. Work through them in this order. The last column is optional: note which AI teammate you plan to lean on for each one.
 
+| # | Tag | Title | Lead AI teammate (optional) |
+|---|---|---|---|
+| 3 | `design-done` | Design system + voice (DESIGN.md) | none: design taste is yours |
+| 4 | `data-model` | Task model + board view | `<TODO>` |
+| 5 | `crud-modal` | Add / edit / delete modal | `<TODO>` |
+| 6 | `tag-style` | Feature / bug colors | `<TODO>` |
+| 7 | `task-owner` | Owner indicator + handoff (you or an AI teammate) | `<TODO>` |
+| 8 | `due-tint` | Due-date color tinting | `<TODO>` |
+| 9 | `context` | Context field on the task modal | `<TODO>` |
+| 10 | `copy-prompt` | "Copy as Prompt Context" button | `<TODO>` |
+| 11 | `project-deliverables` | Deliverable Anchor Board | `<TODO>` |
+| 12 | `secret-sauce` | The one thing that makes it yours | none: the idea is yours |
+| 13 | `pitch-ready` | Demo + pitch rehearsal | none: your own voice |
 
-Track A owns the state model and task ownership. Track B owns the visuals (and design — M3 runs parallel to M2 so the team starts Phase 3 with the palette already chosen). Track C owns the differentiator features (M9 + M10 — the context field and the Copy-as-Prompt button) and usually leads on M12 secret-sauce. Put your strongest prompter on Track C.
-
-**Dependency note.** M3 (`design-done`) runs **in parallel with M2** — Person B drafts DESIGN.md and pastes the colors into `tailwind.config.js` while the rest of the team reviews the PRD. M6 / M7 / M8 / M11 all depend on M4 + M5 being done first. While Person A builds M4+M5 (first ~60 min of Phase 3), Person C should draft the Markdown template for the "Copy as Prompt Context" output (M10). M12 `secret-sauce` is open-ended — pick whatever makes the tracker uniquely yours; constraint is "must be visible in the demo and must not break anything else."
+**Dependency note.** M2 and M3 both come before M4. Do them in either order, but keep M3 short: the palette has to be in `tailwind.config.js` before you start building. M6 / M7 / M8 / M11 all depend on M4 + M5 being done first. While an AI teammate is generating M4 + M5, use the waiting time to draft the Markdown template for the "Copy as Prompt Context" output (M10). M12 `secret-sauce` is open-ended: pick whatever makes the tracker uniquely yours. The constraint is "must be visible in the demo and must not break anything else."
 
 ## 10. AI / vibe coding angle
 
@@ -139,11 +139,11 @@ Where AI will **not** save you time:
 
 Keep the Context field of each real task up to date as you work. By the end of the hackathon you should have a handful of curated context blocks — those become part of your Module 5 "Vibe Coding History" deliverable.
 
-## 11. Team identity
+## 11. Project identity
 
 Fill in:
 
-- **Team name:** `<TODO>`
+- **Tracker name:** `<TODO>`
 - **Tagline (one sentence):** `<TODO>`
 - **Tracker URL after deploy:** `<TODO>` (Vercel will give it to you)
 
@@ -153,7 +153,7 @@ Fill in:
 - Real GitHub integration.
 - A real backend / shared database.
 - Mobile responsive — desktop only is fine.
-- Multi-team support.
+- Multi-user support.
 - Real-time collaboration.
 
 ## 13. Definition of done
